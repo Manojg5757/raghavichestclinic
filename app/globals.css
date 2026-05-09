@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+
+  --color-bg: #080E1A;
+  --color-bg-mid: #0D1627;
+  --color-bg-card: #111D35;
+  --color-primary: #1E6FD9;
+  --color-primary-glow: rgba(30,111,217,0.25);
+  --color-primary-light: #4B9EFF;
+  --color-accent: #64D9F5;
+  --color-accent-soft: rgba(100,217,245,0.1);
+  --color-text-white: #F0F6FF;
+  --color-text-mid: #8BA8CC;
+  --color-text-dim: #3D5A80;
+  --color-border-subtle: rgba(100,217,245,0.12);
+  --color-shadow-blue: rgba(30,111,217,0.3);
+}
+
+:root {
+  --bg:            #080E1A;      /* deep navy — main dark background */
+  --bg-mid:        #0D1627;      /* slightly lighter navy — section alternates */
+  --bg-card:       #111D35;      /* card backgrounds */
+  --primary:       #1E6FD9;      /* electric blue — brand primary */
+  --primary-glow:  rgba(30,111,217,0.25); /* glow for effects */
+  --primary-light: #4B9EFF;      /* hover, highlights */
+  --accent:        #64D9F5;      /* sky/ice blue — secondary accent */
+  --accent-soft:   rgba(100,217,245,0.1); /* soft tint backgrounds */
+  --text-white:    #F0F6FF;      /* near white text */
+  --text-mid:      #8BA8CC;      /* muted body text */
+  --text-dim:      #3D5A80;      /* very muted labels */
+  --border:        rgba(100,217,245,0.12); /* subtle borders */
+  --shadow-blue:   rgba(30,111,217,0.3);
+}
+
+html { 
+  background-color: var(--bg); 
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-white);
+  font-family: var(--font-body), sans-serif;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1);     opacity: 0.9; }
+  50%       { transform: scale(1.015); opacity: 1;   }
+}
+
+@keyframes floatUp {
+  0%   { transform: translateY(0px) translateX(0px);   opacity: 0;   }
+  20%  { opacity: 0.5; }
+  80%  { opacity: 0.2; }
+  100% { transform: translateY(-130px) translateX(15px); opacity: 0; }
+}
+
+.animate-breathe {
+  animation: breathe 5s ease-in-out infinite;
+}
+
+.animate-floatUp {
+  animation: floatUp 6s linear infinite;
+}
